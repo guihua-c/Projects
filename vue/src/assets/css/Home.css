@@ -1,0 +1,145 @@
+.wv-lt-refresh {
+    display: none;
+}
+
+.topInfo {
+    margin: 0 auto;
+}
+
+.el-colDiv {
+    margin: 20px auto;
+    max-width: 340px;
+    min-width: 200px;
+    overflow: hidden;
+    height: 140px;
+    border-radius: 12px;
+    color: white;
+    padding-left: 20px;
+    padding-top: 20px;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, var(--primary-color), #40a9ff);
+    overflow: hidden;
+}
+
+.el-colDiv::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), transparent, rgba(255, 255, 255, 0.1));
+    transform: rotate(45deg);
+    animation: shine 6s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.el-colDiv:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.nowDiv {
+    width: 50px;
+    height: 24px;
+    position: absolute;
+    right: 10%;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.digital {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: normal;
+    margin-left: 2px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.last-span {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+#stuNumDiv {
+    background: linear-gradient(135deg, #2e4057, #4a6fa5);
+}
+
+#haveRoomDiv {
+    background: linear-gradient(135deg, #1398ff, #40a9ff);
+}
+
+#repairNum {
+    background: linear-gradient(135deg, #008789, #13c2c2);
+}
+
+#emptyRoom {
+    background: linear-gradient(135deg, #ffb400, #ffd666);
+}
+
+/* 时间线样式优化 */
+.el-timeline {
+    padding: 20px;
+    background-color: var(--card-background);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.el-timeline:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.el-timeline-item {
+    padding-bottom: 20px;
+    position: relative;
+}
+
+.el-timeline-item__timestamp {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.el-timeline-item__content {
+    font-size: 15px;
+    color: var(--text-primary);
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.el-timeline-item__content:hover {
+    color: var(--primary-color);
+}
+
+/* 图表容器样式 */
+.chart-container {
+    background-color: var(--card-background);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.chart-container:hover {
+    box-shadow: var(--shadow-hover);
+}

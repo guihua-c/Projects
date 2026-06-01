@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #1890ff;
+  --secondary-color: #52c41a;
+  --warning-color: #faad14;
+  --error-color: #f5222d;
+  --info-color: #13c2c2;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-light: #999999;
+  --background-color: #f5f7fa;
+  --card-background: #ffffff;
+  --border-color: #e8e8e8;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* 通用动画 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.3s ease;
+}
+
+.slide-enter-from {
+  transform: translateX(-100%);
+}
+
+.slide-leave-to {
+  transform: translateX(100%);
+}
+
+/* 通用按钮样式 */
+.el-button {
+  transition: var(--transition);
+}
+
+.el-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* 通用卡片样式 */
+.el-card {
+  border-radius: 8px;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.el-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+/* 通用表格样式 */
+.el-table {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.el-table:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.el-table th {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  text-align: center !important;
+  padding: 16px 0 !important;
+  border-bottom: 2px solid var(--primary-color) !important;
+}
+
+.el-table td {
+  text-align: center !important;
+  padding: 14px 0 !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  transition: var(--transition);
+}
+
+.el-table tr:hover td {
+  background-color: rgba(24, 144, 255, 0.05) !important;
+}
+
+.el-table__row {
+  transition: var(--transition);
+}
+
+.el-table__row:hover {
+  transform: translateY(-1px);
+}
+
+/* 表格操作列样式 */
+.el-table .el-table__column:last-child .cell {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+/* 表格按钮样式 - 移除固定尺寸避免重叠 */
+.el-table .el-button {
+  margin: 0 !important;
+  padding: 8px 14px !important;
+  border-radius: 6px;
+  font-size: 12px;
+  transition: var(--transition);
+  min-width: auto;
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.el-table .el-button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* 表格中主要按钮样式 */
+.el-table .el-button--primary {
+  background: linear-gradient(135deg, var(--primary-color), #40a9ff);
+  border: none;
+  color: white !important;
+}
+
+/* 表格中危险按钮样式 */
+.el-table .el-button--danger {
+  background: linear-gradient(135deg, var(--error-color), #ff4d4f);
+  border: none;
+  color: white !important;
+}
+
+/* 表格中默认按钮样式 */
+.el-table .el-button--default {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary) !important;
+}
+
+/* 确保按钮图标颜色正确 */
+.el-table .el-button--primary .el-icon {
+  color: white !important;
+}
+
+.el-table .el-button--danger .el-icon {
+  color: white !important;
+}
+
+.el-table .el-button--default .el-icon {
+  color: var(--text-primary) !important;
+}
+
+/* 表格分页样式 */
+.el-pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.el-pagination__item {
+  border-radius: 6px !important;
+  margin: 0 4px !important;
+  transition: var(--transition);
+}
+
+.el-pagination__item:hover {
+  color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  transform: translateY(-1px);
+}
+
+.el-pagination__item.active {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: white !important;
+}
+
+.el-pagination__prev:hover,
+.el-pagination__next:hover {
+  color: var(--primary-color) !important;
+  transform: translateY(-1px);
+}
+
+/* 搜索区域样式 */
+.search-area {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 16px;
+  background-color: var(--card-background);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+/* 面包屑样式 */
+.el-breadcrumb {
+  margin: 16px 0;
+  padding: 12px 16px;
+  background-color: var(--card-background);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.el-breadcrumb__item {
+  font-size: 14px;
+}
+
+.el-breadcrumb__item:last-child {
+  color: var(--primary-color) !important;
+  font-weight: 500;
+}
+
+/* 卡片样式 */
+.el-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.el-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.el-card__header {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 16px;
+}
+
+/* 弹窗样式 */
+.el-dialog {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-hover);
+}
+
+.el-dialog__header {
+  background: linear-gradient(135deg, var(--primary-color), #40a9ff);
+  color: white;
+  padding: 16px 20px;
+}
+
+.el-dialog__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* 表单样式 */
+.el-form {
+  padding: 20px;
+}
+
+.el-form-item {
+  margin-bottom: 20px;
+}
+
+.el-form-item__label {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.el-input__wrapper {
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+.el-input__wrapper:focus-within {
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+/* 按钮样式 */
+.el-button {
+  border-radius: 6px;
+  transition: var(--transition);
+  font-weight: 500;
+}
+
+.el-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.el-button--primary {
+  background: linear-gradient(135deg, var(--primary-color), #40a9ff);
+  border: none;
+}
+
+.el-button--danger {
+  background: linear-gradient(135deg, var(--error-color), #ff4d4f);
+  border: none;
+}
+
+.el-button--default {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+/* 通用输入框样式 */
+.el-input__wrapper {
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+.el-input__wrapper:focus-within {
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+/* 通用滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
